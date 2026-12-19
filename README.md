@@ -40,6 +40,7 @@ js/logic.js       pure money/coupon/validation logic — no DOM, unit-tested
 js/app.js         store + persistence + the five screens + router
 tests/            node:test coverage for totals, coupons, UPI/card validation
 screenshots/      all five screens, desktop + mobile
+demo.webm         1-minute screen recording of the full flow
 ```
 
 ## What's implemented
