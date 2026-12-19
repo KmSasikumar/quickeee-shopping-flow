@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KICKFLIP — Run Loud | Quickeee Assignment</title>
+<meta name="description" content="A five-screen sneaker shopping flow: listing, bag, coupons, checkout and payment success. Built for the Quickeee Software Development Intern assignment." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23141414'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23D8FF3E' font-family='Arial Black'>K</text></svg>" />
+</head>
+<body>
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<header class="site-header">
+  <a class="logo" href="#/shop" aria-label="Kickflip home">KICKFLIP<sup>®</sup></a>
+  <nav class="steps" aria-label="Checkout progress" id="stepsNav"></nav>
+  <div class="header-actions">
+    <button class="icon-btn" id="wishlistBtn" aria-label="Show wishlist">♡<span class="count-badge" id="wishlistCount" hidden>0</span></button>
+    <a class="bag-btn" href="#/bag" aria-label="Open bag">BAG <span class="bag-count" id="bagCount">0</span></a>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<div class="sheet" id="sizeSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden></div>
+<div class="toast-wrap" aria-live="polite"><div class="toast" id="toast" hidden></div></div>
+<div class="processing" id="processing" hidden role="alertdialog" aria-label="Processing payment">
+  <div class="processing-card">
+    <div class="spinner" aria-hidden="true"></div>
+    <p class="processing-title">Processing payment…</p>
+    <p class="muted">Don't press back or refresh. This is a mock — no real money moves.</p>
+  </div>
+</div>
+
+<footer class="site-footer">Made with ❤️ by Sasi Kumar Yadav</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
