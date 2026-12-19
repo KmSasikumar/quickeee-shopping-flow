@@ -4,6 +4,7 @@
   --radius:18px; --shadow:6px 6px 0 var(--ink);
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;padding-bottom:64px}
 a{color:inherit}

@@ -111,8 +111,9 @@ that screen has to earn trust.
 
 - Vanilla JS means hand-rolled rendering per screen. Fine at five screens;
   past that I'd reach for React + a router.
-- Product images are Unsplash hotlinks — zero repo weight, but they depend
-  on Unsplash staying up. Self-hosting would be the production move.
+- Product artwork is generated SVG colourways (`tools/generate-assets.mjs`),
+  self-hosted so an image can never break on a third-party CDN. Real product
+  photography would be the production move.
 - Sizes are the only variant. Colour variants would need per-variant stock
   and imagery, which the brief's time box didn't justify.
 

@@ -1,21 +1,21 @@
 // Catalogue + coupons. Mock data only — no backend, per the brief.
-const img = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
+const img = (id) => `assets/${id}.svg`; // self-hosted artwork, see tools/generate-assets.mjs
 
 export const PRODUCTS = [
-  { id: "velocity-red", brand: "Nike", name: "Air Velocity Red Rush", category: "Running", price: 7495, mrp: 11995, rating: 4.8, tag: "Bestseller", image: img("photo-1542291026-7eec264c27ff"), soldOut: [6, 11] },
-  { id: "court-white", brand: "Adidas", name: "Court Classic White", category: "Court", price: 4999, mrp: 7999, rating: 4.6, tag: "New", image: img("photo-1549298916-b41d501d3772"), soldOut: [11] },
-  { id: "solar-flare", brand: "Puma", name: "Solar Flare Knit", category: "Running", price: 5999, mrp: 9999, rating: 4.5, tag: "", image: img("photo-1560769629-975ec94e6a86"), soldOut: [] },
-  { id: "ocean-drift", brand: "Nike", name: "Ocean Drift Runner", category: "Running", price: 8995, mrp: 12995, rating: 4.9, tag: "Limited", image: img("photo-1606107557195-0e29a4b5b4aa"), soldOut: [7] },
-  { id: "street-cream", brand: "New Balance", name: "Street Cream 327", category: "Lifestyle", price: 6799, mrp: 8999, rating: 4.7, tag: "", image: img("photo-1600185365483-26d7a4cc7519"), soldOut: [6] },
-  { id: "mono-black", brand: "Adidas", name: "Mono Black Street", category: "Lifestyle", price: 3999, mrp: 6999, rating: 4.4, tag: "Steal deal", image: img("photo-1608231387042-66d1773070a5"), soldOut: [] },
-  { id: "trail-blaze", brand: "Salomon", name: "Trail Blaze GTX", category: "Trail", price: 10999, mrp: 14999, rating: 4.8, tag: "", image: img("photo-1605348532760-6753d2c43329"), soldOut: [10, 11] },
-  { id: "retro-high", brand: "Converse", name: "Retro High Top", category: "Lifestyle", price: 3499, mrp: 4999, rating: 4.3, tag: "", image: img("photo-1607522370275-f14206abe5d3"), soldOut: [] },
-  { id: "court-pro", brand: "Asics", name: "Court Pro Gel", category: "Court", price: 7999, mrp: 10999, rating: 4.7, tag: "Pro pick", image: img("photo-1595950653106-6c9ebd614d3a"), soldOut: [6, 7] },
-  { id: "daily-flex", brand: "Skechers", name: "Daily Flex Walk", category: "Lifestyle", price: 2999, mrp: 5499, rating: 4.2, tag: "", image: img("photo-1562183241-b937e95585b6"), soldOut: [] },
-  { id: "apex-carbon", brand: "Nike", name: "Apex Carbon Plate", category: "Running", price: 14995, mrp: 19995, rating: 5.0, tag: "Race day", image: img("photo-1539185441755-769473a23570"), soldOut: [6, 7, 11] },
-  { id: "pastel-pop", brand: "Puma", name: "Pastel Pop Suede", category: "Lifestyle", price: 4499, mrp: 6499, rating: 4.5, tag: "New", image: img("photo-1552346154-21d32810aba3"), soldOut: [11] },
-  { id: "ridge-hiker", brand: "Columbia", name: "Ridge Hiker Mid", category: "Trail", price: 9499, mrp: 12499, rating: 4.6, tag: "", image: img("photo-1520639888713-7851133b1ed0"), soldOut: [] },
-  { id: "flex-court", brand: "Reebok", name: "Flex Court Trainer", category: "Court", price: 5499, mrp: 8499, rating: 4.4, tag: "", image: img("photo-1491553895911-0055eca6402d"), soldOut: [9] },
+  { id: "velocity-red", brand: "Nike", name: "Air Velocity Red Rush", category: "Running", price: 7495, mrp: 11995, rating: 4.8, tag: "Bestseller", image: img("velocity-red"), soldOut: [6, 11] },
+  { id: "court-white", brand: "Adidas", name: "Court Classic White", category: "Court", price: 4999, mrp: 7999, rating: 4.6, tag: "New", image: img("court-white"), soldOut: [11] },
+  { id: "solar-flare", brand: "Puma", name: "Solar Flare Knit", category: "Running", price: 5999, mrp: 9999, rating: 4.5, tag: "", image: img("solar-flare"), soldOut: [] },
+  { id: "ocean-drift", brand: "Nike", name: "Ocean Drift Runner", category: "Running", price: 8995, mrp: 12995, rating: 4.9, tag: "Limited", image: img("ocean-drift"), soldOut: [7] },
+  { id: "street-cream", brand: "New Balance", name: "Street Cream 327", category: "Lifestyle", price: 6799, mrp: 8999, rating: 4.7, tag: "", image: img("street-cream"), soldOut: [6] },
+  { id: "mono-black", brand: "Adidas", name: "Mono Black Street", category: "Lifestyle", price: 3999, mrp: 6999, rating: 4.4, tag: "Steal deal", image: img("mono-black"), soldOut: [] },
+  { id: "trail-blaze", brand: "Salomon", name: "Trail Blaze GTX", category: "Trail", price: 10999, mrp: 14999, rating: 4.8, tag: "", image: img("trail-blaze"), soldOut: [10, 11] },
+  { id: "retro-high", brand: "Converse", name: "Retro High Top", category: "Lifestyle", price: 3499, mrp: 4999, rating: 4.3, tag: "", image: img("retro-high"), soldOut: [] },
+  { id: "court-pro", brand: "Asics", name: "Court Pro Gel", category: "Court", price: 7999, mrp: 10999, rating: 4.7, tag: "Pro pick", image: img("court-pro"), soldOut: [6, 7] },
+  { id: "daily-flex", brand: "Skechers", name: "Daily Flex Walk", category: "Lifestyle", price: 2999, mrp: 5499, rating: 4.2, tag: "", image: img("daily-flex"), soldOut: [] },
+  { id: "apex-carbon", brand: "Nike", name: "Apex Carbon Plate", category: "Running", price: 14995, mrp: 19995, rating: 5.0, tag: "Race day", image: img("apex-carbon"), soldOut: [6, 7, 11] },
+  { id: "pastel-pop", brand: "Puma", name: "Pastel Pop Suede", category: "Lifestyle", price: 4499, mrp: 6499, rating: 4.5, tag: "New", image: img("pastel-pop"), soldOut: [11] },
+  { id: "ridge-hiker", brand: "Columbia", name: "Ridge Hiker Mid", category: "Trail", price: 9499, mrp: 12499, rating: 4.6, tag: "", image: img("ridge-hiker"), soldOut: [] },
+  { id: "flex-court", brand: "Reebok", name: "Flex Court Trainer", category: "Court", price: 5499, mrp: 8499, rating: 4.4, tag: "", image: img("flex-court"), soldOut: [9] },
 ];
 
 export const SIZES = [6, 7, 8, 9, 10, 11];
