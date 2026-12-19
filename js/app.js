@@ -189,11 +189,11 @@ function openSizeSheet(productId) {
     <span class="brand">${esc(sheetProduct.brand)}</span>
     <h2 id="sheetTitle">${esc(sheetProduct.name)}</h2>
     <p class="muted">${formatINR(sheetProduct.price)} <span class="mrp">${formatINR(sheetProduct.mrp)}</span> · ${discountPct(sheetProduct)}% off</p>
-    <p><strong>Select size (UK)</strong></p>
+    <p><strong>Select size (Indian)</strong></p>
     <div class="size-grid" role="group" aria-label="Choose a size">
       ${SIZES.map((s) => {
         const out = sheetProduct.soldOut.includes(s);
-        return `<button type="button" class="size-btn" data-size="${s}" ${out ? "disabled" : ""} aria-label="UK ${s}${out ? ", sold out" : ""}">UK ${s}${out ? " · out" : ""}</button>`;
+        return `<button type="button" class="size-btn" data-size="${s}" ${out ? "disabled" : ""} aria-label="IN ${s}${out ? ", sold out" : ""}">IN ${s}${out ? " · out" : ""}</button>`;
       }).join("")}
     </div>
     <button type="button" class="btn wide" id="confirmAdd" disabled>Select a size first</button>
@@ -203,7 +203,7 @@ function openSizeSheet(productId) {
     sheetSize = Number(b.dataset.size);
     sheet.querySelectorAll(".size-btn").forEach((x) => x.classList.toggle("on", x === b));
     const btn = $("#confirmAdd");
-    btn.disabled = false; btn.textContent = `Add UK ${sheetSize} to bag · ${formatINR(sheetProduct.price)}`;
+    btn.disabled = false; btn.textContent = `Add IN ${sheetSize} to bag · ${formatINR(sheetProduct.price)}`;
   });
   $("#confirmAdd").onclick = () => { addToBag(sheetProduct.id, sheetSize); closeSheet(); };
   $("#closeSheet").onclick = closeSheet;
@@ -217,7 +217,7 @@ function addToBag(id, size) {
   else state.bag.push({ id, size, qty: 1 });
   save(); syncHeader();
   const badge = $("#bagCount"); badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump");
-  toast(`${byId.get(id).name} (UK ${size}) added to bag`, "View bag", () => go("bag"));
+  toast(`${byId.get(id).name} (IN ${size}) added to bag`, "View bag", () => go("bag"));
 }
 
 /* ---------------- Screen 2: bag ---------------- */
@@ -246,7 +246,7 @@ function renderBag() {
               <span class="mrp">${formatINR(p.mrp * line.qty)}</span><span class="off-badge" style="position:static">${discountPct(p)}% OFF</span></div>
             <div class="line-actions">
               <label>Size <select class="size-select" data-size-change="${i}" aria-label="Change size for ${esc(p.name)}">
-                ${SIZES.map((s) => `<option value="${s}" ${s === line.size ? "selected" : ""} ${p.soldOut.includes(s) ? "disabled" : ""}>UK ${s}${p.soldOut.includes(s) ? " (out)" : ""}</option>`).join("")}
+                ${SIZES.map((s) => `<option value="${s}" ${s === line.size ? "selected" : ""} ${p.soldOut.includes(s) ? "disabled" : ""}>IN ${s}${p.soldOut.includes(s) ? " (out)" : ""}</option>`).join("")}
               </select></label>
               <span class="stepper">
                 <button type="button" data-qty="${i}:-1" aria-label="Decrease quantity" ${line.qty <= 1 ? "disabled" : ""}>−</button>
@@ -285,7 +285,7 @@ function renderBag() {
     const dupe = state.bag.findIndex((l, j) => j !== i && l.id === line.id && l.size === size);
     if (dupe >= 0) { state.bag[dupe].qty = Math.min(5, state.bag[dupe].qty + line.qty); state.bag.splice(i, 1); }
     else line.size = size;
-    save(); renderBag(); syncHeader(); toast(`Size changed to UK ${size}`);
+    save(); renderBag(); syncHeader(); toast(`Size changed to IN ${size}`);
   });
   document.querySelectorAll("[data-remove]").forEach((b) => b.onclick = () => {
     const [removed] = state.bag.splice(Number(b.dataset.remove), 1);
@@ -463,7 +463,7 @@ function renderCheckout() {
     <aside class="panel sticky" aria-label="Order summary">
       <h2>Order summary</h2>
       <div class="summary-items">
-        ${state.bag.map((line) => { const p = byId.get(line.id); return `<div class="row"><span>${esc(p.name)} · UK ${line.size} × ${line.qty}</span><span class="mono">${formatINR(p.price * line.qty)}</span></div>`; }).join("")}
+        ${state.bag.map((line) => { const p = byId.get(line.id); return `<div class="row"><span>${esc(p.name)} · IN ${line.size} × ${line.qty}</span><span class="mono">${formatINR(p.price * line.qty)}</span></div>`; }).join("")}
       </div>
       ${couponStripHTML()}
       ${breakdownHTML(t)}
@@ -617,7 +617,7 @@ function renderSuccess() {
       <div class="row"><span>Payment method</span><span>${esc(o.method)}</span></div>
       <div class="row"><span>Date &amp; time</span><span>${formatDateTime(new Date(o.placedAt))}</span></div>
       <div class="row"><span>Estimated delivery</span><span>${formatDate(new Date(o.eta))} · ${esc(o.slot)}</span></div>
-      ${o.items.map((i) => `<div class="row"><span>${esc(i.name)} · UK ${i.size} × ${i.qty}</span><span>${formatINR(i.price * i.qty)}</span></div>`).join("")}
+      ${o.items.map((i) => `<div class="row"><span>${esc(i.name)} · IN ${i.size} × ${i.qty}</span><span>${formatINR(i.price * i.qty)}</span></div>`).join("")}
       ${o.totals.couponCode ? `<div class="row"><span>Coupon ${esc(o.totals.couponCode)}</span><span>− ${formatINR(o.totals.couponDiscount)}</span></div>` : ""}
       <div class="row"><span>Delivery fee</span><span>${o.totals.deliveryFee === 0 ? "FREE" : formatINR(o.totals.deliveryFee)}</span></div>
     </div>
@@ -635,7 +635,7 @@ function receiptText(o) {
     `Amount paid: ${formatINR(o.amount)}`, `Payment: ${o.method}`,
     `Placed: ${formatDateTime(new Date(o.placedAt))}`,
     `Estimated delivery: ${formatDate(new Date(o.eta))} (${o.slot})`, "",
-    ...o.items.map((i) => `- ${i.name} · UK ${i.size} x ${i.qty} · ${formatINR(i.price * i.qty)}`),
+    ...o.items.map((i) => `- ${i.name} · IN ${i.size} x ${i.qty} · ${formatINR(i.price * i.qty)}`),
   ].join("\n");
 }
 
